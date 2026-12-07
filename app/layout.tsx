@@ -1,15 +1,47 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google"
+import type { Metadata } from "next"
+import { Barlow_Condensed, Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { TooltipProvider } from "@/components/ui/tooltip"
+import { SiteHeader } from "@/components/layout/site-header"
+import { SiteFooter } from "@/components/layout/site-footer"
+import { MobileStickyCta } from "@/components/layout/mobile-sticky-cta"
+import { WhatsAppFloat } from "@/components/layout/whatsapp-float"
+import { siteConfig } from "@/lib/site-config"
+import { cn } from "@/lib/utils"
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'})
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+})
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-heading",
+})
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 })
+
+export const metadata: Metadata = {
+  title: {
+    default: `${siteConfig.name} | 24/7 Mobile Tyre Fitting Across Sussex`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  keywords: [
+    "mobile tyre fitting sussex",
+    "emergency tyre fitting brighton",
+    "mobile tyre fitter worthing",
+    "24/7 roadside tyre replacement crawley",
+    "puncture repair sussex",
+    "locking wheel nut removal sussex",
+  ],
+}
 
 export default function RootLayout({
   children,
@@ -18,12 +50,25 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-GB"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
+      className={cn(
+        "antialiased",
+        inter.variable,
+        barlowCondensed.variable,
+        fontMono.variable
+      )}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="flex min-h-svh flex-col">
+        <ThemeProvider>
+          <TooltipProvider>
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+            <WhatsAppFloat />
+            <MobileStickyCta />
+          </TooltipProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

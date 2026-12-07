@@ -1,19 +1,25 @@
-import { Button } from "@/components/ui/button"
+import { HeroSection } from "@/components/home/hero-section"
+import { TrustStrip } from "@/components/home/trust-strip"
+import { ServicesOverview } from "@/components/home/services-overview"
+import { ProcessSection } from "@/components/home/process-section"
+import { CoverageSection } from "@/components/home/coverage-section"
+import { BrandsSection } from "@/components/home/brands-section"
+import { ReviewsSection } from "@/components/home/reviews-section"
+import { EmergencyBanner } from "@/components/home/emergency-banner"
+import { RoadStripDivider } from "@/components/vectors/tyre-tread-pattern"
 
-export default function Page() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <>
+      <HeroSection />
+      <TrustStrip />
+      <ServicesOverview />
+      <RoadStripDivider />
+      <ProcessSection />
+      <CoverageSection />
+      <BrandsSection />
+      <ReviewsSection />
+      <EmergencyBanner />
+    </>
   )
 }
