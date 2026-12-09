@@ -48,7 +48,7 @@ export function VanEquipmentSection() {
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
             Workshop On Wheels
           </span>
-          <h2 className="font-heading text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+          <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
             Everything Inside Our Sussex Mobile Fitting Vans
           </h2>
           <p className="text-base text-muted-foreground">

@@ -27,7 +27,7 @@ export default function AreasPage() {
               Based in Goring-by-Sea • BN12 4NW
             </Badge>
           </div>
-          <h1 className="max-w-3xl font-heading text-4xl font-extrabold tracking-tight uppercase sm:text-5xl">
+          <h1 className="max-w-3xl font-heading text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl">
             Where We Fit Tyres Across Sussex
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">

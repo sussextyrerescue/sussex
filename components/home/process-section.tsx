@@ -50,7 +50,7 @@ export function ProcessSection() {
             <span className="font-mono text-xs font-semibold tracking-widest text-primary uppercase">
               Simple 4-Step Process
             </span>
-            <h2 className="font-heading text-3xl font-extrabold tracking-tight uppercase sm:text-4xl">
+            <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
               From WhatsApp or Call to Back on the Road
             </h2>
           </div>
@@ -102,7 +102,7 @@ export function ProcessSection() {
                 {item.step}
               </span>
               <div className="flex flex-col gap-1">
-                <h3 className="font-heading text-lg font-bold tracking-tight uppercase">
+                <h3 className="font-heading text-base font-bold tracking-tight">
                   {item.title}
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">

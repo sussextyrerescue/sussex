@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
   Call02Icon,
@@ -15,12 +16,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { ServiceVectorIllustration } from "@/components/vectors/service-illustrations"
 import { tyreServices } from "@/lib/data/services"
 import { buildWhatsappUrl, siteConfig } from "@/lib/site-config"
 
 /**
- * Visual, scannable service catalog with custom per-service vector illustrations.
+ * Visual, scannable service catalog with real-life tyre & mechanic photography.
  */
 export function ServiceCatalog() {
   return (
@@ -31,12 +31,20 @@ export function ServiceCatalog() {
             <Card
               key={service.id}
               id={service.id}
-              className="scroll-mt-28 justify-between border-border/80"
+              className="group scroll-mt-28 justify-between overflow-hidden border-border/80 pt-0"
             >
-              <CardHeader className="gap-3 border-b pb-4">
-                <ServiceVectorIllustration serviceId={service.id} />
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                <Image
+                  src={service.imageUrl}
+                  alt={service.imageAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <CardHeader className="gap-2.5 border-b pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <Badge
                     variant={service.popular ? "default" : "secondary"}
                     className="font-mono text-xs uppercase"
@@ -48,7 +56,7 @@ export function ServiceCatalog() {
                     {service.responseWindow}
                   </span>
                 </div>
-                <CardTitle className="font-heading text-2xl font-bold tracking-tight uppercase">
+                <CardTitle className="font-heading text-xl font-bold tracking-tight">
                   {service.title}
                 </CardTitle>
                 <CardDescription className="text-sm leading-relaxed">

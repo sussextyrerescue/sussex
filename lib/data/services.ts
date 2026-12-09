@@ -8,6 +8,8 @@ export interface TyreServiceItem {
   responseWindow: string
   included: string[]
   priceFrom: string
+  imageUrl: string
+  imageAlt: string
 }
 
 export interface PricingInclusionRow {
@@ -34,6 +36,9 @@ export const tyreServices: TyreServiceItem[] = [
       "Old tyre safely taken away",
     ],
     priceFrom: "All-inclusive quote",
+    imageUrl:
+      "https://images.unsplash.com/photo-1645445522156-9ac06bc7a767?auto=format&fit=crop&w=900&q=80",
+    imageAlt: "Mobile tyre fitting and wheel installation",
   },
   {
     id: "emergency-callout",
@@ -52,6 +57,9 @@ export const tyreServices: TyreServiceItem[] = [
       "Upfront price agreed before setting off",
     ],
     priceFrom: "No hidden extras",
+    imageUrl:
+      "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80",
+    imageAlt: "24/7 emergency roadside car tyre assistance",
   },
   {
     id: "puncture-repair",
@@ -69,6 +77,9 @@ export const tyreServices: TyreServiceItem[] = [
       "Honest advice if replacement is needed",
     ],
     priceFrom: "Saves replacing tyre",
+    imageUrl:
+      "https://images.unsplash.com/photo-1753030148890-56e451016a0f?auto=format&fit=crop&w=900&q=80",
+    imageAlt: "Close-up tyre tread inspection for puncture repair",
   },
   {
     id: "locking-nut",
@@ -86,6 +97,9 @@ export const tyreServices: TyreServiceItem[] = [
       "Tyre changed right after removal",
     ],
     priceFrom: "Per-wheel service",
+    imageUrl:
+      "https://images.unsplash.com/photo-1657779913243-6733f5d4961b?auto=format&fit=crop&w=900&q=80",
+    imageAlt: "Alloy wheel rim and lug bolts for locking nut removal",
   },
   {
     id: "tpms",
@@ -103,6 +117,9 @@ export const tyreServices: TyreServiceItem[] = [
       "Accurate tyre inflation to car spec",
     ],
     priceFrom: "Check & reset",
+    imageUrl:
+      "https://images.unsplash.com/photo-1767898000286-41f5a92111df?auto=format&fit=crop&w=900&q=80",
+    imageAlt: "Car tyre sidewall specs and valve pressure check",
   },
   {
     id: "vehicles-ev",
@@ -120,6 +137,9 @@ export const tyreServices: TyreServiceItem[] = [
       "Matched to your exact sidewall spec",
     ],
     priceFrom: "All sizes available",
+    imageUrl:
+      "https://images.unsplash.com/photo-1671212041209-dd6ad053fd8d?auto=format&fit=crop&w=900&q=80",
+    imageAlt: "Modern car tyre and alloy wheel for SUV, EV, and van fitting",
   },
 ]
 

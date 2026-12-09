@@ -33,7 +33,7 @@ export default function ServicesPage() {
               Zero Call-Out Fee
             </Badge>
           </div>
-          <h1 className="max-w-3xl font-heading text-4xl font-extrabold uppercase tracking-tight sm:text-5xl">
+          <h1 className="max-w-3xl font-heading text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl">
             Professional Mobile Tyre Services Delivered Across Sussex
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">

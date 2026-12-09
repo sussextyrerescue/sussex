@@ -76,7 +76,7 @@ export function TyreSizeDecoder() {
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
               Interactive Sidewall Guide
             </span>
-            <h2 className="font-heading text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+            <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
               How to Read Your Tyre Size Before Booking
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">

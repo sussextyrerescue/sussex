@@ -22,7 +22,7 @@ export function BrandsSection() {
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
             Same-Day Tyre Stock
           </span>
-          <h2 className="font-heading text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+          <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
             Tyre Tiers for Every Vehicle &amp; Budget
           </h2>
           <p className="text-base text-muted-foreground">

@@ -50,7 +50,7 @@ export function StandardsSection() {
           <span className="font-mono text-xs font-semibold tracking-widest text-primary uppercase">
             How Every Tyre Is Fitted
           </span>
-          <h2 className="font-heading text-3xl font-extrabold tracking-tight uppercase sm:text-4xl">
+          <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
             Careful Workmanship on Every Callout
           </h2>
         </div>

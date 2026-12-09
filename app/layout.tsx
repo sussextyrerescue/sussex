@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Barlow_Condensed, Geist_Mono, Inter } from "next/font/google"
+import { Geist_Mono, Poppins } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -11,12 +11,13 @@ import { WhatsAppFloat } from "@/components/layout/whatsapp-float"
 import { siteConfig } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
 
-const inter = Inter({
+const poppins = Poppins({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
 })
 
-const barlowCondensed = Barlow_Condensed({
+const poppinsHeading = Poppins({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   variable: "--font-heading",
@@ -54,8 +55,8 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(
         "antialiased",
-        inter.variable,
-        barlowCondensed.variable,
+        poppins.variable,
+        poppinsHeading.variable,
         fontMono.variable
       )}
     >

@@ -23,7 +23,7 @@ export function EmergencyBanner() {
           <Badge className="bg-signal font-mono text-xs font-bold tracking-wider text-signal-foreground uppercase">
             Open 24/7 • Direct Local Mobile Tyre Fitter
           </Badge>
-          <h2 className="font-heading text-3xl font-extrabold tracking-tight uppercase sm:text-4xl">
+          <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
             Need a Tyre Fitted or Repaired Today in Sussex?
           </h2>
           <p className="text-sm leading-relaxed text-tarmac-foreground/80 sm:text-base">

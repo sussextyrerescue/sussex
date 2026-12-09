@@ -84,7 +84,7 @@ export function ReviewsSection() {
                 <span className="font-mono text-xs font-semibold tracking-widest text-primary uppercase">
                   Local Customer Feedback
                 </span>
-                <h2 className="font-heading text-3xl font-extrabold tracking-tight uppercase sm:text-4xl">
+                <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
                   Trusted by Drivers Across Goring-by-Sea &amp; Sussex
                 </h2>
               </div>

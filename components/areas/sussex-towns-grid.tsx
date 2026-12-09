@@ -43,7 +43,7 @@ export function SussexTownsGrid() {
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
               Sussex Town Directory
             </span>
-            <h2 className="font-heading text-3xl font-extrabold uppercase tracking-tight sm:text-4xl">
+            <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
               Towns &amp; Postcode Districts We Serve
             </h2>
           </div>
