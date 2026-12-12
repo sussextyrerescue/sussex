@@ -27,7 +27,7 @@ export const tyreServices: TyreServiceItem[] = [
     shortDescription:
       "New tyres brought straight to your driveway, street, or workplace car park and fitted on the spot.",
     fullDescription:
-      "Skip waiting in a tyre depot. Whether your car is parked at home in Goring-by-Sea or at work anywhere across Sussex, I arrive with the right tyre, fit it cleanly, balance the wheel, and test pressures before you drive.",
+      "Skip waiting in a tyre depot. Based in Worthing, I arrive at your home or workplace anywhere across Sussex with the right tyre, fit it cleanly, balance the wheel, and check pressures before you drive.",
     responseWindow: "Same-day slots",
     included: [
       "Tyre supplied & fitted at your location",
@@ -36,9 +36,8 @@ export const tyreServices: TyreServiceItem[] = [
       "Old tyre safely taken away",
     ],
     priceFrom: "All-inclusive quote",
-    imageUrl:
-      "https://images.unsplash.com/photo-1645445522156-9ac06bc7a767?auto=format&fit=crop&w=900&q=80",
-    imageAlt: "Mobile tyre fitting and wheel installation",
+    imageUrl: "/images/tyre-mounting.jpg",
+    imageAlt: "Tyre technician mounting a new car tyre onto an alloy wheel",
   },
   {
     id: "emergency-callout",
@@ -57,9 +56,8 @@ export const tyreServices: TyreServiceItem[] = [
       "Upfront price agreed before setting off",
     ],
     priceFrom: "No hidden extras",
-    imageUrl:
-      "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80",
-    imageAlt: "24/7 emergency roadside car tyre assistance",
+    imageUrl: "/images/roadside-rescue.jpg",
+    imageAlt: "Mobile tyre fitter changing a car wheel at the roadside",
   },
   {
     id: "puncture-repair",
@@ -77,9 +75,8 @@ export const tyreServices: TyreServiceItem[] = [
       "Honest advice if replacement is needed",
     ],
     priceFrom: "Saves replacing tyre",
-    imageUrl:
-      "https://images.unsplash.com/photo-1753030148890-56e451016a0f?auto=format&fit=crop&w=900&q=80",
-    imageAlt: "Close-up tyre tread inspection for puncture repair",
+    imageUrl: "/images/puncture-repair.jpg",
+    imageAlt: "Technician extracting a nail from car tyre tread for puncture repair",
   },
   {
     id: "locking-nut",
@@ -97,9 +94,8 @@ export const tyreServices: TyreServiceItem[] = [
       "Tyre changed right after removal",
     ],
     priceFrom: "Per-wheel service",
-    imageUrl:
-      "https://images.unsplash.com/photo-1657779913243-6733f5d4961b?auto=format&fit=crop&w=900&q=80",
-    imageAlt: "Alloy wheel rim and lug bolts for locking nut removal",
+    imageUrl: "/images/impact-wrench-wheel.jpg",
+    imageAlt: "Technician using impact wrench on alloy wheel lug nuts",
   },
   {
     id: "tpms",
@@ -108,7 +104,7 @@ export const tyreServices: TyreServiceItem[] = [
     shortDescription:
       "Dashboard tyre pressure light staying on or leaking around the valve? On-site valve service & sensor reset.",
     fullDescription:
-      "Slow air leaks often come from perished rubber valves or corroded TPMS stems rather than the tyre itself. I check pressure accuracy, replace faulty valves, and reset TPMS sensors where needed.",
+      "Slow air leaks often come from perished rubber valves or corroded TPMS stems rather than the tyre itself. I check tread depth and pressure accuracy, replace faulty valves, and reset TPMS sensors.",
     responseWindow: "Quick fix",
     included: [
       "Valve stem & core leak inspection",
@@ -117,9 +113,8 @@ export const tyreServices: TyreServiceItem[] = [
       "Accurate tyre inflation to car spec",
     ],
     priceFrom: "Check & reset",
-    imageUrl:
-      "https://images.unsplash.com/photo-1767898000286-41f5a92111df?auto=format&fit=crop&w=900&q=80",
-    imageAlt: "Car tyre sidewall specs and valve pressure check",
+    imageUrl: "/images/tread-pressure-check.jpg",
+    imageAlt: "Technician checking tyre tread depth and valve air pressure",
   },
   {
     id: "vehicles-ev",
@@ -128,7 +123,7 @@ export const tyreServices: TyreServiceItem[] = [
     shortDescription:
       "Everyday hatchbacks, SUVs, Extra-Load (XL) vans, run-flat tyres, and electric vehicles covered.",
     fullDescription:
-      "From small city cars and family SUVs to commercial light vans and heavier EVs, every tyre is matched to your correct load and speed rating so your vehicle stays safe and MOT-ready.",
+      "From small city cars and family SUVs to commercial light vans and heavier EVs, every tyre is matched to your correct load and speed rating and precision-balanced so your vehicle stays safe.",
     responseWindow: "Budget to Premium",
     included: [
       "Budget, mid-range & major premium brands",
@@ -137,9 +132,8 @@ export const tyreServices: TyreServiceItem[] = [
       "Matched to your exact sidewall spec",
     ],
     priceFrom: "All sizes available",
-    imageUrl:
-      "https://images.unsplash.com/photo-1671212041209-dd6ad053fd8d?auto=format&fit=crop&w=900&q=80",
-    imageAlt: "Modern car tyre and alloy wheel for SUV, EV, and van fitting",
+    imageUrl: "/images/wheel-balancing.jpg",
+    imageAlt: "Precision wheel balancing and alignment equipment on a car alloy wheel",
   },
 ]
 

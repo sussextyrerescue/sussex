@@ -21,15 +21,15 @@ export function EmergencyBanner() {
       <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
         <div className="flex max-w-2xl flex-col gap-3">
           <Badge className="bg-signal font-mono text-xs font-bold tracking-wider text-signal-foreground uppercase">
-            Open 24/7 • Direct Local Mobile Tyre Fitter
+            Open 24/7 • Based in Worthing, West Sussex
           </Badge>
           <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
             Need a Tyre Fitted or Repaired Today in Sussex?
           </h2>
           <p className="text-sm leading-relaxed text-tarmac-foreground/80 sm:text-base">
             Call or WhatsApp {siteConfig.phoneDisplay} directly — send a quick
-            photo of your tyre size and your postcode for an immediate, honest
-            quote from {siteConfig.address.line2}.
+            photo of your tyre size and your location for an immediate, honest
+            quote from our Worthing mobile tyre fitter.
           </p>
         </div>
 

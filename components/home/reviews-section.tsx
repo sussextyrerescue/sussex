@@ -85,7 +85,7 @@ export function ReviewsSection() {
                   Local Customer Feedback
                 </span>
                 <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
-                  Trusted by Drivers Across Goring-by-Sea &amp; Sussex
+                  Trusted by Drivers Across Worthing &amp; Sussex
                 </h2>
               </div>
 

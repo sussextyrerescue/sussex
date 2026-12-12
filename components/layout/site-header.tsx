@@ -53,8 +53,7 @@ export function SiteHeader() {
                 icon={Location01Icon}
                 className="size-3.5 text-signal"
               />
-              Based in {siteConfig.address.line2} ({siteConfig.address.postcode})
-              — Covering All Sussex
+              {siteConfig.location.baseSummary} — Serving All Sussex
             </span>
           </div>
 

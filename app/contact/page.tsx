@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/site-config"
 
 export const metadata: Metadata = {
   title: "Contact & 24/7 WhatsApp Quote",
-  description: `Call or WhatsApp ${siteConfig.phoneDisplay} 24/7 for mobile tyre fitting across Goring-by-Sea (${siteConfig.address.postcode}), Worthing & Sussex.`,
+  description: `Call or WhatsApp ${siteConfig.phoneDisplay} 24/7 for mobile tyre fitting — ${siteConfig.location.baseSummary}, serving all Sussex.`,
 }
 
 function FormFallback() {
@@ -34,7 +34,7 @@ export default function ContactPage() {
               Open 24/7 • {siteConfig.phoneDisplay}
             </Badge>
             <Badge variant="outline" className="bg-background font-mono text-xs">
-              {siteConfig.address.line2} • {siteConfig.address.postcode}
+              {siteConfig.location.baseSummary}
             </Badge>
           </div>
           <h1 className="max-w-3xl font-heading text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl">

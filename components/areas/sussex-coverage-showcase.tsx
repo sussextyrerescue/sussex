@@ -19,12 +19,11 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { SussexRouteMapSvg } from "@/components/vectors/sussex-route-map-svg"
-import { UkRoadSignBadge } from "@/components/vectors/uk-road-sign-badge"
 import { sussexAreas } from "@/lib/data/areas"
 import { buildWhatsappUrl, siteConfig } from "@/lib/site-config"
 
 /**
- * Visual interactive Sussex route map synced with clickable town hubs (no fake postcode form).
+ * Interactive Sussex route map synced with clickable town hubs (no postcodes).
  */
 export function SussexCoverageShowcase() {
   const [selectedTownId, setSelectedTownId] = React.useState("worthing")
@@ -71,7 +70,7 @@ export function SussexCoverageShowcase() {
                   {activeArea.avgEta} ETA
                 </Badge>
               </div>
-              <CardTitle className="font-heading text-2xl font-bold tracking-tight uppercase">
+              <CardTitle className="font-heading text-xl font-bold tracking-tight">
                 {activeArea.name}
               </CardTitle>
               <CardDescription className="leading-relaxed">
@@ -82,31 +81,7 @@ export function SussexCoverageShowcase() {
             <CardContent className="flex flex-col gap-4 pt-4">
               <div className="flex flex-col gap-1.5">
                 <span className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  Postcode Districts Covered
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {activeArea.postcodes.map((pc) => (
-                    <Badge key={pc} variant="outline" className="font-mono">
-                      {pc}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <span className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  Main Road Routes
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {activeArea.corridors.map((road) => (
-                    <UkRoadSignBadge key={road} road={road} />
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <span className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  Local Spots Covered
+                  Local Areas Covered
                 </span>
                 <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-foreground/85">
                   {activeArea.landmarks.map((lm) => (
@@ -136,7 +111,7 @@ export function SussexCoverageShowcase() {
                 render={
                   <a
                     href={buildWhatsappUrl(
-                      `Hi, I need a mobile tyre fitter in ${activeArea.name} (${activeArea.postcodes[0]}).`
+                      `Hi, I need a mobile tyre fitter in ${activeArea.name}.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"

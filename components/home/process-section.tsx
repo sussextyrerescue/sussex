@@ -16,7 +16,7 @@ const fittingSteps = [
     step: "01",
     title: "Call or WhatsApp Your Tyre Size",
     description:
-      `Message or call ${siteConfig.phoneDisplay} with your postcode, reg plate, or a quick photo of your tyre sidewall.`,
+      `Message or call ${siteConfig.phoneDisplay} with your town/location, reg plate, or a quick photo of your tyre sidewall.`,
   },
   {
     step: "02",
@@ -28,7 +28,7 @@ const fittingSteps = [
     step: "03",
     title: "Van Comes Straight to You",
     description:
-      "Dispatched directly from Goring-by-Sea (BN12) to your home driveway, workplace car park, or roadside location.",
+      "Dispatched directly from Worthing to your home driveway, workplace car park, or roadside location.",
   },
   {
     step: "04",
@@ -83,9 +83,9 @@ export function ProcessSection() {
                 </div>
                 <div>
                   <p className="font-heading text-xl font-bold text-foreground">
-                    BN12
+                    Worthing
                   </p>
-                  <p className="text-xs text-muted-foreground">Goring Base</p>
+                  <p className="text-xs text-muted-foreground">Sussex Base</p>
                 </div>
               </div>
             </CardContent>

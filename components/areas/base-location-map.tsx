@@ -18,7 +18,7 @@ import {
 import { siteConfig } from "@/lib/site-config"
 
 /**
- * Embedded Google Map showing the Goring-by-Sea (BN12 4NW) West Sussex home base.
+ * Embedded map showing our Worthing, West Sussex service base (no street/postcode).
  */
 export function BaseLocationMap() {
   return (
@@ -27,15 +27,15 @@ export function BaseLocationMap() {
         <Card className="justify-between border-border/80 lg:col-span-5">
           <CardHeader className="gap-2 border-b pb-4">
             <Badge className="bg-signal font-mono text-xs font-bold text-signal-foreground uppercase">
-              Home Dispatch Location
+              Home Dispatch Base
             </Badge>
-            <CardTitle className="font-heading text-2xl font-extrabold tracking-tight uppercase sm:text-3xl">
-              Based in Goring-by-Sea, West Sussex
+            <CardTitle className="font-heading text-2xl font-bold leading-snug tracking-tight">
+              Based in Worthing, West Sussex
             </CardTitle>
             <CardDescription className="leading-relaxed">
-              Operating 24/7 from Goring-by-Sea right beside the A259 and A27 —
+              Operating 24/7 from Worthing right beside the A259 and A27 —
               giving fast access across Worthing, Littlehampton, Brighton,
-              Chichester, and Inland Sussex.
+              Chichester, Horsham, and surrounding Sussex towns.
             </CardDescription>
           </CardHeader>
 
@@ -50,13 +50,10 @@ export function BaseLocationMap() {
                   {siteConfig.name}
                 </span>
                 <span className="text-muted-foreground">
-                  {siteConfig.address.line1}
+                  {siteConfig.location.baseSummary}
                 </span>
-                <span className="text-muted-foreground">
-                  {siteConfig.address.line2}, {siteConfig.address.region}
-                </span>
-                <span className="font-mono font-bold text-primary">
-                  {siteConfig.address.postcode}
+                <span className="font-mono text-xs font-semibold text-primary">
+                  {siteConfig.hours.standard}
                 </span>
               </div>
             </div>
@@ -104,7 +101,7 @@ export function BaseLocationMap() {
 
         <div className="overflow-hidden rounded-3xl border bg-card shadow-sm lg:col-span-7">
           <iframe
-            title="Sussex Rapid Mobile Tyre Rescue — Goring-by-Sea BN12 4NW Map"
+            title="Sussex Rapid Tyre Rescue — Worthing, West Sussex Map"
             src={siteConfig.googleMapEmbedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

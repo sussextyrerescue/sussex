@@ -28,8 +28,8 @@ const trustItems = [
   },
   {
     icon: Location01Icon,
-    value: siteConfig.address.postcode,
-    label: "Goring-by-Sea Base",
+    value: "Worthing Base",
+    label: "West & East Sussex",
     detail: "Serving Worthing, Brighton & Sussex",
   },
 ]
@@ -40,7 +40,7 @@ const trustItems = [
 export function TrustStrip() {
   return (
     <section
-      aria-label="Sussex Rapid Mobile Tyre Rescue key highlights"
+      aria-label="Sussex Rapid Tyre Rescue key highlights"
       className="border-b bg-card"
     >
       <div className="mx-auto grid max-w-7xl divide-y sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">

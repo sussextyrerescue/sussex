@@ -71,7 +71,7 @@ export function TyreShopHeroSvg({ className }: TyreShopHeroSvgProps) {
         y="59"
         className="font-heading text-[16px] font-bold tracking-wide uppercase fill-tarmac-foreground"
       >
-        GORING-BY-SEA &amp; SUSSEX TYRE RESCUE
+        SUSSEX RAPID TYRE RESCUE
       </text>
       <rect
         x="416"
@@ -87,7 +87,7 @@ export function TyreShopHeroSvg({ className }: TyreShopHeroSvgProps) {
         textAnchor="middle"
         className="font-mono text-[10px] font-bold fill-primary-foreground"
       >
-        BN12 4NW
+        WORTHING
       </text>
 
       {/* Left Tyre Storage Rack */}

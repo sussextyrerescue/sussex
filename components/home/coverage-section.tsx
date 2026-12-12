@@ -21,12 +21,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { UkRoadSignBadge } from "@/components/vectors/uk-road-sign-badge"
 import { sussexAreas } from "@/lib/data/areas"
 import { buildWhatsappUrl, siteConfig } from "@/lib/site-config"
 
 /**
- * Real-life Sussex coastal & mobile tyre fitting 2x2 showcase paired with interactive town selector.
+ * Real-life tyre fitting 2x2 photo showcase paired with interactive Sussex town selector (no postcodes).
  */
 export function CoverageSection() {
   const [selectedTownId, setSelectedTownId] = React.useState("worthing")
@@ -35,28 +34,28 @@ export function CoverageSection() {
 
   const coverageCards = [
     {
-      src: "https://images.unsplash.com/photo-1758894494972-7e654df86fbe?auto=format&fit=crop&w=900&q=80",
-      alt: "Sussex coastline and coastal towns covered 24/7",
+      src: "/images/roadside-rescue.jpg",
+      alt: "Mobile tyre fitter working roadside in Sussex",
       title: `${activeArea.shortName} Coverage`,
       subtitle: `${activeArea.avgEta} average arrival`,
     },
     {
-      src: "https://images.unsplash.com/photo-1645445522156-9ac06bc7a767?auto=format&fit=crop&w=900&q=80",
-      alt: "Mobile car tyre fitting at home, work, or roadside",
+      src: "/images/tyre-mounting.jpg",
+      alt: "Technician mounting a car tyre onto an alloy rim",
       title: "Home, Work & Roadside",
       subtitle: "Fitted cleanly at your car",
     },
     {
-      src: "https://images.unsplash.com/photo-1671212041209-dd6ad053fd8d?auto=format&fit=crop&w=900&q=80",
-      alt: "Car tyre and alloy wheel replacement",
-      title: "Cars, 4x4s, Vans & EVs",
-      subtitle: "Budget to premium brands",
+      src: "/images/puncture-repair.jpg",
+      alt: "Technician repairing a car tyre puncture",
+      title: "Safe Puncture Repairs",
+      subtitle: "Checked & repaired on-site",
     },
     {
-      src: "https://images.unsplash.com/photo-1657779913243-6733f5d4961b?auto=format&fit=crop&w=900&q=80",
-      alt: "Alloy wheel and brake inspection during tyre fitting",
-      title: "A27, A259 & A23 Routes",
-      subtitle: "24/7 emergency callout",
+      src: "/images/wheel-balancing.jpg",
+      alt: "Wheel balancing and alignment inspection on car alloy",
+      title: "Precision Wheel Balancing",
+      subtitle: "All vehicles across Sussex",
     },
   ]
 
@@ -72,8 +71,8 @@ export function CoverageSection() {
               Tap a Sussex Town to Check Routes &amp; Arrival Times
             </h2>
             <p className="text-base text-muted-foreground">
-              Based in Goring-by-Sea (BN12 4NW) with fast access along the A259,
-              A27, and A23 across coastal and inland Sussex.
+              {siteConfig.location.baseSummary} — serving Worthing, Brighton,
+              Littlehampton, Horsham, and wider East &amp; West Sussex.
             </p>
           </div>
           <Button
@@ -105,7 +104,7 @@ export function CoverageSection() {
         </div>
 
         <div className="grid items-start gap-6 lg:grid-cols-12">
-          {/* Balanced 2x2 Real-Life Sussex & Tyre Photo Grid */}
+          {/* Balanced 2x2 Real-Life Tyre Technician Photo Grid */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
             {coverageCards.map((card) => (
               <div
@@ -155,31 +154,7 @@ export function CoverageSection() {
             <CardContent className="flex flex-col gap-4 pt-4">
               <div className="flex flex-col gap-1.5">
                 <span className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  Postcodes Served
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {activeArea.postcodes.map((pc) => (
-                    <Badge key={pc} variant="outline" className="font-mono">
-                      {pc}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <span className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  Primary Road Corridors
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {activeArea.corridors.map((road) => (
-                    <UkRoadSignBadge key={road} road={road} />
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <span className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  Frequent Dispatch Spots
+                  Local Areas Covered
                 </span>
                 <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-foreground/85">
                   {activeArea.landmarks.map((lm) => (
@@ -209,7 +184,7 @@ export function CoverageSection() {
                 render={
                   <a
                     href={buildWhatsappUrl(
-                      `Hi, I need a mobile tyre fitter in ${activeArea.name} (${activeArea.postcodes[0]}).`
+                      `Hi, I need a mobile tyre fitter in ${activeArea.name}.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"

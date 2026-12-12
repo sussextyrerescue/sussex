@@ -17,11 +17,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { UkRoadSignBadge } from "@/components/vectors/uk-road-sign-badge"
 import { siteConfig } from "@/lib/site-config"
 
 /**
- * Direct 24/7 phone, WhatsApp, and Goring-by-Sea (BN12 4NW) address & map card (no email).
+ * Direct 24/7 phone, WhatsApp, and Worthing base & map card (no postcodes, no email).
  */
 export function DirectChannels() {
   return (
@@ -37,7 +36,7 @@ export function DirectChannels() {
               Direct Fitter Line
             </span>
           </div>
-          <CardTitle className="font-heading text-2xl font-bold tracking-tight uppercase">
+          <CardTitle className="font-heading text-2xl font-bold tracking-tight">
             Call or WhatsApp {siteConfig.phoneDisplay}
           </CardTitle>
           <CardDescription className="text-tarmac-foreground/75">
@@ -75,8 +74,8 @@ export function DirectChannels() {
 
       <Card className="border-border/80">
         <CardHeader className="border-b pb-4">
-          <CardTitle className="font-heading text-xl font-bold tracking-tight uppercase">
-            Address &amp; Opening Hours
+          <CardTitle className="font-heading text-xl font-bold tracking-tight">
+            Location &amp; Opening Hours
           </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4 pt-4 text-sm">
@@ -90,13 +89,10 @@ export function DirectChannels() {
                 {siteConfig.name}
               </span>
               <span className="text-muted-foreground">
-                {siteConfig.address.line1}
+                {siteConfig.location.baseSummary}
               </span>
-              <span className="text-muted-foreground">
-                {siteConfig.address.line2}, {siteConfig.address.region}
-              </span>
-              <span className="font-mono font-bold text-primary">
-                {siteConfig.address.postcode}
+              <span className="text-xs text-muted-foreground">
+                Mobile fitting across {siteConfig.location.region}
               </span>
             </div>
           </div>
@@ -121,7 +117,7 @@ export function DirectChannels() {
 
           <div className="overflow-hidden rounded-2xl border">
             <iframe
-              title="Sussex Rapid Mobile Tyre Rescue — Goring-by-Sea Map"
+              title="Sussex Rapid Tyre Rescue — Worthing, West Sussex Map"
               src={siteConfig.googleMapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -130,11 +126,9 @@ export function DirectChannels() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {siteConfig.corridors.map((road) => (
-                <UkRoadSignBadge key={road} road={road} />
-              ))}
-            </div>
+            <span className="text-xs font-medium text-muted-foreground">
+              {siteConfig.location.baseSummary}
+            </span>
             <a
               href={siteConfig.googleMapLink}
               target="_blank"
@@ -156,7 +150,7 @@ export function DirectChannels() {
           <span className="font-mono font-semibold text-foreground">
             205/55 R16
           </span>
-          ) plus your postcode on WhatsApp.
+          ) plus your town or road location on WhatsApp.
         </AlertDescription>
       </Alert>
     </div>

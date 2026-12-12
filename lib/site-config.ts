@@ -1,27 +1,26 @@
 /**
- * Centralized business & navigation configuration for Sussex Rapid Mobile Tyre Rescue.
+ * Centralized business & navigation configuration for Sussex Rapid Tyre Rescue.
  */
 export const siteConfig = {
-  name: "Sussex Rapid Mobile Tyre Rescue",
-  shortName: "Sussex Rapid Tyres",
-  tagline: "24/7 Personal Mobile Tyre Fitting Across Sussex",
+  name: "Sussex Rapid Tyre Rescue",
+  shortName: "Sussex Rapid Tyre Rescue",
+  tagline: "24/7 Mobile Tyre Fitting Based in Worthing, West Sussex",
   description:
-    "24/7 mobile tyre fitting, emergency roadside tyre rescue, puncture repairs, and locking wheel nut removal across Goring-by-Sea, Worthing, Brighton, Littlehampton, Crawley, and East & West Sussex.",
+    "24/7 mobile tyre fitting, emergency roadside tyre rescue, puncture repairs, and locking wheel nut removal — based in Worthing and serving all across East & West Sussex.",
   phoneDisplay: "07883 095002",
   phoneHref: "tel:+447883095002",
   whatsappDisplay: "07883 095002",
   whatsappHref:
     "https://wa.me/447883095002?text=Hi%2C%20I%20need%20help%20with%20a%20tyre%20in%20Sussex.",
-  address: {
-    line1: "12 Frampton Court, Mulberry Lane",
-    line2: "Goring-by-Sea, Worthing",
-    postcode: "BN12 4NW",
-    region: "West Sussex",
+  location: {
+    baseSummary: "Based in Worthing, West Sussex",
+    town: "Worthing",
+    county: "West Sussex",
+    region: "East & West Sussex",
   },
   googleMapEmbedUrl:
-    "https://www.openstreetmap.org/export/embed.html?bbox=-0.442%2C50.803%2C-0.403%2C50.824&layer=mapnik&marker=50.8138%2C-0.4228",
-  googleMapLink:
-    "https://maps.google.com/?q=12+Frampton+Court,+Mulberry+Lane,+Goring-by-Sea,+Worthing,+BN12+4NW",
+    "https://www.openstreetmap.org/export/embed.html?bbox=-0.435%2C50.798%2C-0.320%2C50.842&layer=mapnik&marker=50.8179%2C-0.3729",
+  googleMapLink: "https://maps.google.com/?q=Worthing,+West+Sussex",
   hours: {
     standard: "Open 24 Hours / 7 Days",
     emergency: "24/7 Roadside & Driveway Rescue",

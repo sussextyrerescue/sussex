@@ -10,18 +10,17 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { UkRoadSignBadge } from "@/components/vectors/uk-road-sign-badge"
 import { siteConfig } from "@/lib/site-config"
 
 const localCommitments = [
   "You speak directly to the mobile tyre fitter — never a national call centre",
-  "Based right in Goring-by-Sea (BN12 4NW) for fast West & East Sussex callouts",
+  "Based in Worthing, West Sussex for fast coastal & inland callouts",
   "Honest puncture check first — I repair whenever safe before recommending a new tyre",
   "Clear, all-inclusive quote agreed upfront with balancing and new valve included",
 ]
 
 /**
- * Authentic personal local tyre specialist story for /about with real-life photography.
+ * Authentic personal local tyre specialist story for /about with real-life workshop photo.
  */
 export function StorySection() {
   return (
@@ -32,20 +31,21 @@ export function StorySection() {
             <Badge variant="secondary" className="font-mono text-xs uppercase">
               Local Independent Fitter
             </Badge>
-            <UkRoadSignBadge road="A27" />
-            <UkRoadSignBadge road="A259" />
+            <Badge variant="outline" className="font-mono text-xs">
+              Based in Worthing
+            </Badge>
           </div>
 
           <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
-            Personal 1-on-1 Tyre Rescue — Straight From Goring-by-Sea
+            Personal 1-on-1 Tyre Rescue — Based in Worthing, West Sussex
           </h2>
 
           <p className="text-base leading-relaxed text-muted-foreground">
-            {siteConfig.name} is an independent local mobile tyre service run
-            for drivers across Goring-by-Sea, Worthing, Brighton, Littlehampton,
-            and Sussex. Instead of wasting hours at a busy tyre depot, you deal
-            directly with one dedicated fitter who comes straight to your home,
-            workplace, or roadside 24/7.
+            {siteConfig.name} is an independent local mobile tyre service
+            based in Worthing, helping drivers across Lancing, Brighton,
+            Littlehampton, Horsham, and wider Sussex. Instead of wasting hours
+            at a busy tyre depot, you deal directly with one dedicated fitter
+            who comes straight to your home, workplace, or roadside 24/7.
           </p>
 
           <ul className="flex flex-col gap-2.5">
@@ -91,8 +91,8 @@ export function StorySection() {
             <CardContent className="flex flex-col gap-4 p-0">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted">
                 <Image
-                  src="https://images.unsplash.com/photo-1772657617701-edfa21ee009e?auto=format&fit=crop&w=1000&q=80"
-                  alt="Performance car tyre and wheel rim close-up"
+                  src="/images/wheel-balancing.jpg"
+                  alt="Precision wheel balancing and alloy fitting equipment"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -113,9 +113,9 @@ export function StorySection() {
                 </div>
                 <div>
                   <p className="font-heading text-2xl font-extrabold text-foreground">
-                    {siteConfig.address.postcode}
+                    Worthing
                   </p>
-                  <p className="text-xs text-muted-foreground">Goring Base</p>
+                  <p className="text-xs text-muted-foreground">Sussex Base</p>
                 </div>
               </div>
             </CardContent>

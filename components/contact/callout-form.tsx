@@ -47,7 +47,7 @@ const serviceSelectItems = [
 ]
 
 /**
- * Practical quote builder that prepares a ready-to-send WhatsApp message for 07883 095002.
+ * Practical quote builder preparing a ready-to-send WhatsApp message for 07883 095002 (no postcodes).
  */
 export function CalloutForm() {
   const searchParams = useSearchParams()
@@ -56,7 +56,7 @@ export function CalloutForm() {
   const [name, setName] = React.useState("")
   const [phone, setPhone] = React.useState("")
   const [locationText, setLocationText] = React.useState(
-    () => searchParams.get("postcode") ?? ""
+    () => searchParams.get("location") ?? ""
   )
   const [vrm, setVrm] = React.useState(() => searchParams.get("vrm") ?? "")
   const [tyreSize, setTyreSize] = React.useState(
@@ -97,7 +97,7 @@ export function CalloutForm() {
       `Hi, I need ${selectedService} (${urgencyLabel}).`,
       `Name: ${name || "Driver"}`,
       `Phone: ${phone || "Not provided"}`,
-      `Location/Postcode: ${locationText.toUpperCase() || "Sussex"}`,
+      `Location: ${locationText || "Sussex"}`,
       vrm ? `Reg: ${vrm.toUpperCase()}` : null,
       tyreSize ? `Tyre Size: ${tyreSize}` : null,
       notes ? `Details: ${notes}` : null,
@@ -120,7 +120,7 @@ export function CalloutForm() {
               WhatsApp: {siteConfig.whatsappDisplay}
             </span>
           </div>
-          <CardTitle className="font-heading text-3xl font-extrabold tracking-tight uppercase">
+          <CardTitle className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">
             Send Your Tyre Details Now
           </CardTitle>
           <CardDescription>
@@ -136,7 +136,7 @@ export function CalloutForm() {
               icon={CheckmarkCircle02Icon}
               className="text-primary"
             />
-            <AlertTitle className="font-heading text-base font-bold uppercase">
+            <AlertTitle className="font-heading text-base font-bold">
               Pre-Filled Job Summary Ready
             </AlertTitle>
             <AlertDescription>
@@ -156,11 +156,9 @@ export function CalloutForm() {
             </div>
             <div>
               <span className="font-mono text-xs text-muted-foreground uppercase">
-                Location / Postcode
+                Town / Location
               </span>
-              <p className="font-mono font-bold text-primary">
-                {locationText.toUpperCase()}
-              </p>
+              <p className="font-semibold text-primary">{locationText}</p>
             </div>
             <div>
               <span className="font-mono text-xs text-muted-foreground uppercase">
@@ -233,7 +231,7 @@ export function CalloutForm() {
             Open 24/7
           </span>
         </div>
-        <CardTitle className="font-heading text-2xl font-extrabold tracking-tight uppercase sm:text-3xl">
+        <CardTitle className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">
           Send Your Tyre &amp; Location Details
         </CardTitle>
         <CardDescription>
@@ -316,23 +314,23 @@ export function CalloutForm() {
             <div className="grid gap-4 sm:grid-cols-2">
               <Field data-invalid={errors.locationText ? "true" : undefined}>
                 <FieldLabel htmlFor="contact-location">
-                  Town or Postcode *
+                  Town or Street Location *
                 </FieldLabel>
                 <Input
                   id="contact-location"
                   value={locationText}
                   onChange={(e) => {
-                    setLocationText(e.target.value.toUpperCase())
+                    setLocationText(e.target.value)
                     if (errors.locationText)
                       setErrors((p) => ({ ...p, locationText: false }))
                   }}
                   aria-invalid={errors.locationText || undefined}
-                  placeholder="e.g. BN12 4NW or Worthing"
-                  className="h-10 font-mono uppercase tracking-wider"
+                  placeholder="e.g. Worthing, Brighton or A27 Lancing"
+                  className="h-10"
                 />
                 {errors.locationText && (
                   <FieldDescription className="text-destructive">
-                    Enter your town or postcode.
+                    Enter your town or roadside location.
                   </FieldDescription>
                 )}
               </Field>
@@ -400,7 +398,7 @@ export function CalloutForm() {
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="e.g. Front-left puncture on driveway in Goring-by-Sea, or stuck on A27."
+                placeholder="e.g. Front-left puncture on driveway in Worthing, or parked on A27."
               />
               <FieldDescription>
                 For urgent breakdowns, calling{" "}

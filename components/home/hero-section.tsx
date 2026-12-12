@@ -13,7 +13,6 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { TyreTreadPattern } from "@/components/vectors/tyre-tread-pattern"
-import { UkRoadSignBadge } from "@/components/vectors/uk-road-sign-badge"
 import { siteConfig } from "@/lib/site-config"
 
 const heroHighlights = [
@@ -24,7 +23,7 @@ const heroHighlights = [
 ]
 
 /**
- * Bright editorial hero section showcasing real-life tyre fitting photography and direct 24/7 contact.
+ * Bright editorial hero section showcasing real-life tyre technician photography and direct 24/7 contact.
  */
 export function HeroSection() {
   return (
@@ -43,7 +42,7 @@ export function HeroSection() {
               className="gap-1.5 bg-background/85 px-2.5 py-1 font-mono text-xs"
             >
               <HugeiconsIcon icon={Location01Icon} className="text-primary" />
-              Goring-by-Sea • {siteConfig.address.postcode}
+              {siteConfig.location.baseSummary}
             </Badge>
           </div>
 
@@ -55,18 +54,9 @@ export function HeroSection() {
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Flat tyre at home, work, or stuck on the roadside? Based in
-              Goring-by-Sea (West Sussex), I bring new tyres, puncture repairs,
-              and wheel balancing directly to you — day or night.
+              Worthing, West Sussex, I bring new tyres, puncture repairs, and
+              wheel balancing directly to you — day or night.
             </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
-              Routes Covered:
-            </span>
-            {siteConfig.corridors.map((road) => (
-              <UkRoadSignBadge key={road} road={road} />
-            ))}
           </div>
 
           <ul className="grid gap-2.5 sm:grid-cols-2">
@@ -124,15 +114,15 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right: Real-Life 3-Photo Tyre Fitting Collage */}
+        {/* Right: Real-Life 3-Photo Tyre Technician Collage */}
         <div className="lg:col-span-6">
           <Card className="overflow-hidden border-border/80 bg-card/95 p-0 shadow-lg">
             <CardContent className="flex flex-col gap-2.5 p-3 sm:p-4">
-              {/* Primary Featured Tyre Fitting Photo */}
+              {/* Primary Featured Tyre Mounting Photo */}
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted">
                 <Image
-                  src="https://images.unsplash.com/photo-1645445522156-9ac06bc7a767?auto=format&fit=crop&w=1200&q=80"
-                  alt="Mobile tyre fitting and wheel service in Sussex"
+                  src="/images/tyre-mounting.jpg"
+                  alt="Tyre technician mounting a new car tyre onto an alloy wheel"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -144,38 +134,38 @@ export function HeroSection() {
                     On-Site Fitting, Balancing &amp; Puncture Repair
                   </span>
                   <Badge className="bg-signal font-mono text-[10px] font-bold text-signal-foreground uppercase">
-                    BN12 4NW
+                    Worthing • Sussex
                   </Badge>
                 </div>
               </div>
 
-              {/* Supporting Tyre & Tread Photos */}
+              {/* Supporting Hands-On Wheel Photos */}
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                   <Image
-                    src="https://images.unsplash.com/photo-1767898000286-41f5a92111df?auto=format&fit=crop&w=800&q=80"
-                    alt="Alloy wheel and car tyre sidewall specifications"
+                    src="/images/impact-wrench-wheel.jpg"
+                    alt="Technician tightening alloy wheel bolts with impact wrench"
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                   <span className="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">
-                    All Major Brands
+                    Alloy &amp; Bolt Care
                   </span>
                 </div>
 
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                   <Image
-                    src="https://images.unsplash.com/photo-1753030148890-56e451016a0f?auto=format&fit=crop&w=800&q=80"
-                    alt="Deep tyre tread and puncture safety inspection"
+                    src="/images/roadside-rescue.jpg"
+                    alt="Mobile tyre fitter replacing a wheel at the roadside"
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                   <span className="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">
-                    Cars, 4x4 &amp; Vans
+                    24/7 Roadside Help
                   </span>
                 </div>
               </div>

@@ -10,25 +10,25 @@ export interface CustomerReview {
 }
 
 /**
- * Verified driver testimonials — add new reviews to this array to automatically include them in the slider.
+ * Verified local driver testimonials — add more reviews anytime to include them in the auto-slider.
  */
 export const customerReviews: CustomerReview[] = [
   {
     id: "rev-1",
     name: "Oliver H.",
     initials: "OH",
-    location: "Goring-by-Sea (BN12)",
+    location: "Worthing, West Sussex",
     vehicle: "VW Golf",
     serviceTag: "Driveway Tyre Fit",
     rating: 5,
     quote:
-      "Woke up to a completely flat front tyre before work. Sent a quick photo on WhatsApp to 07883 095002 and he arrived on Mulberry Lane within half an hour and sorted it cleanly.",
+      "Woke up to a completely flat front tyre before work. Sent a quick photo on WhatsApp to 07883 095002 and he arrived in Worthing within half an hour and sorted it cleanly.",
   },
   {
     id: "rev-2",
     name: "Claire W.",
     initials: "CW",
-    location: "Worthing (BN13)",
+    location: "Worthing, West Sussex",
     vehicle: "Volvo XC40",
     serviceTag: "Puncture Repair",
     rating: 5,
@@ -50,7 +50,7 @@ export const customerReviews: CustomerReview[] = [
     id: "rev-4",
     name: "Hannah P.",
     initials: "HP",
-    location: "Brighton (BN2)",
+    location: "Brighton, East Sussex",
     vehicle: "BMW 3 Series",
     serviceTag: "Locking Nut + Tyre",
     rating: 5,
@@ -61,7 +61,7 @@ export const customerReviews: CustomerReview[] = [
     id: "rev-5",
     name: "Mark T.",
     initials: "MT",
-    location: "Littlehampton (BN17)",
+    location: "Littlehampton, West Sussex",
     vehicle: "Nissan Qashqai",
     serviceTag: "2x Front Tyres",
     rating: 5,
@@ -72,7 +72,7 @@ export const customerReviews: CustomerReview[] = [
     id: "rev-6",
     name: "Sophie R.",
     initials: "SR",
-    location: "Horsham (RH12)",
+    location: "Horsham, West Sussex",
     vehicle: "Audi A3",
     serviceTag: "Valve & Pressure Fix",
     rating: 5,

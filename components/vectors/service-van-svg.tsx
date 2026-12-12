@@ -96,7 +96,7 @@ export function ServiceVanSvg({ className }: ServiceVanSvgProps) {
         y="101"
         className="font-mono text-[10px] font-medium tracking-widest uppercase fill-signal"
       >
-        24/7 • 07883 095002 • BN12
+        24/7 • 07883 095002 • WORTHING
       </text>
 
       {/* Cab Window */}

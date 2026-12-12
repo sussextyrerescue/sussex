@@ -22,16 +22,16 @@ const footerServices = [
 ]
 
 const sussexHubs = [
-  "Goring-by-Sea & Worthing (BN11–BN15)",
-  "Brighton & Hove (BN1–BN3)",
-  "Littlehampton & Bognor (BN16–PO22)",
-  "Chichester & Arundel (PO18–PO20)",
-  "Horsham & Crawley (RH10–RH13)",
-  "Lewes & Eastbourne (BN7–BN23)",
+  "Worthing & Goring-by-Sea",
+  "Brighton & Hove",
+  "Littlehampton & Bognor Regis",
+  "Chichester & Arundel",
+  "Horsham & Crawley",
+  "Lewes & Eastbourne",
 ]
 
 /**
- * Global site footer with real Goring-by-Sea address, 24/7 phone & WhatsApp (no email).
+ * Global site footer — Worthing, West Sussex base, 24/7 phone & WhatsApp (no postcodes, no email).
  */
 export function SiteFooter() {
   const currentYear = new Date().getFullYear()
@@ -40,13 +40,12 @@ export function SiteFooter() {
     <footer className="border-t bg-tarmac pb-20 text-tarmac-foreground md:pb-0">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Column 1: Personal Brand */}
           <div className="flex flex-col gap-4">
             <BrandMark inverted />
             <p className="text-sm leading-relaxed text-tarmac-foreground/75">
-              Independent 24/7 mobile tyre fitter based in Goring-by-Sea, West
-              Sussex. Bringing tyre replacements, balancing, puncture repairs,
-              and roadside help straight to your door or roadside.
+              Independent 24/7 mobile tyre rescue based in Worthing, West
+              Sussex. Bringing tyre replacements, wheel balancing, puncture
+              repairs, and roadside help straight to your car.
             </p>
             <div className="flex flex-wrap gap-2">
               <Badge className="bg-signal font-mono text-[11px] font-bold text-signal-foreground">
@@ -56,12 +55,11 @@ export function SiteFooter() {
                 variant="outline"
                 className="border-white/20 font-mono text-[11px] text-tarmac-foreground"
               >
-                Direct Personal Service
+                Based in Worthing
               </Badge>
             </div>
           </div>
 
-          {/* Column 2: Tyre Shop Services */}
           <div className="flex flex-col gap-3">
             <h3 className="font-heading text-sm font-bold tracking-wider text-signal uppercase">
               Tyre Services
@@ -80,7 +78,6 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Column 3: Sussex Coverage */}
           <div className="flex flex-col gap-3">
             <h3 className="font-heading text-sm font-bold tracking-wider text-signal uppercase">
               Sussex Areas Covered
@@ -100,11 +97,10 @@ export function SiteFooter() {
               href="/areas"
               className="mt-1 text-xs font-semibold tracking-wider text-signal uppercase underline-offset-4 hover:underline"
             >
-              View Sussex Map &amp; Areas →
+              View All Areas &amp; Map →
             </Link>
           </div>
 
-          {/* Column 4: Direct Contact (Phone + WhatsApp + Address, No Email) */}
           <div className="flex flex-col gap-3.5">
             <h3 className="font-heading text-sm font-bold tracking-wider text-signal uppercase">
               24/7 Direct Line
@@ -134,10 +130,7 @@ export function SiteFooter() {
                   icon={Location01Icon}
                   className="mt-0.5 size-4 shrink-0 text-primary"
                 />
-                <span>
-                  {siteConfig.address.line1}, {siteConfig.address.line2},{" "}
-                  {siteConfig.address.region}, {siteConfig.address.postcode}
-                </span>
+                <span>{siteConfig.location.baseSummary}</span>
               </div>
               <div className="inline-flex items-start gap-2">
                 <HugeiconsIcon
@@ -181,8 +174,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col items-start justify-between gap-4 text-xs text-tarmac-foreground/65 sm:flex-row sm:items-center">
           <p>
-            © {currentYear} {siteConfig.name}. Goring-by-Sea, West Sussex (
-            {siteConfig.address.postcode}).
+            © {currentYear} {siteConfig.name}. {siteConfig.location.baseSummary}.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             {siteConfig.navLinks.map((item) => (

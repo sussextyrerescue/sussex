@@ -7,15 +7,15 @@ export interface FaqItem {
 export const tyreFaqs: FaqItem[] = [
   {
     id: "faq-1",
-    question: "What areas do you cover from Goring-by-Sea?",
+    question: "Where are you based and what areas do you cover?",
     answer:
-      "I am based in Goring-by-Sea (BN12 4NW) and cover Worthing, Littlehampton, Bognor Regis, Brighton & Hove, Chichester, Horsham, Haywards Heath, Crawley, Lewes, Eastbourne, and surrounding Sussex roads.",
+      "We are based in Worthing, West Sussex and cover surrounding towns across East & West Sussex — including Goring-by-Sea, Lancing, Shoreham, Littlehampton, Bognor Regis, Brighton & Hove, Chichester, Horsham, Haywards Heath, Crawley, Lewes, and Eastbourne.",
   },
   {
     id: "faq-2",
     question: "Are you really open 24/7 for tyre emergencies?",
     answer:
-      "Yes — 24 hours a day, 7 days a week. Call or WhatsApp 07883 095002 directly to reach me for urgent roadside flats, blowouts, or late-night driveway help.",
+      "Yes — 24 hours a day, 7 days a week. Call or WhatsApp 07883 095002 directly for urgent roadside flats, blowouts, or late-night driveway help.",
   },
   {
     id: "faq-3",

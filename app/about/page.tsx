@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/site-config"
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `Learn about ${siteConfig.name} — 24/7 independent mobile tyre fitting based in Goring-by-Sea (BN12 4NW), West Sussex.`,
+  description: `Learn about ${siteConfig.name} — 24/7 independent mobile tyre fitting based in Worthing, West Sussex.`,
 }
 
 export default function AboutPage() {
@@ -23,16 +23,16 @@ export default function AboutPage() {
               About {siteConfig.shortName}
             </Badge>
             <Badge variant="outline" className="bg-background font-mono text-xs">
-              Open 24/7 • {siteConfig.address.postcode}
+              Open 24/7 • {siteConfig.location.baseSummary}
             </Badge>
           </div>
           <h1 className="max-w-3xl font-heading text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl">
             Your Local Sussex Mobile Tyre Specialist
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Based at {siteConfig.address.line1}, {siteConfig.address.line2}, I
-            provide fast, honest 24/7 mobile tyre fitting, puncture repairs, and
-            emergency roadside help across Sussex.
+            We are based in Worthing, West Sussex, providing fast, honest 24/7
+            mobile tyre fitting, puncture repairs, and emergency roadside help
+            right across East &amp; West Sussex.
           </p>
         </div>
       </section>

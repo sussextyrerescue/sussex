@@ -19,13 +19,12 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { UkRoadSignBadge } from "@/components/vectors/uk-road-sign-badge"
 import { sussexAreas } from "@/lib/data/areas"
 
 type CountyFilter = "all" | "East Sussex" | "West Sussex"
 
 /**
- * Filterable grid of all East & West Sussex mobile tyre fitting hubs.
+ * Filterable grid of all East & West Sussex mobile tyre fitting hubs (no postcodes).
  */
 export function SussexTownsGrid() {
   const [county, setCounty] = React.useState<CountyFilter>("all")
@@ -40,11 +39,11 @@ export function SussexTownsGrid() {
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="flex flex-col gap-2">
-            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+            <span className="font-mono text-xs font-semibold tracking-widest text-primary uppercase">
               Sussex Town Directory
             </span>
             <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
-              Towns &amp; Postcode Districts We Serve
+              Towns &amp; Areas We Serve Across Sussex
             </h2>
           </div>
 
@@ -55,7 +54,7 @@ export function SussexTownsGrid() {
               const next = vals[vals.length - 1] as CountyFilter | undefined
               if (next) setCounty(next)
             }}
-            className="bg-card p-1 rounded-2xl"
+            className="rounded-2xl bg-card p-1"
           >
             <ToggleGroupItem value="all">All Sussex</ToggleGroupItem>
             <ToggleGroupItem value="East Sussex">East Sussex</ToggleGroupItem>
@@ -71,12 +70,12 @@ export function SussexTownsGrid() {
                   <Badge variant="secondary" className="font-mono text-[11px]">
                     {area.county}
                   </Badge>
-                  <Badge className="bg-signal text-signal-foreground font-mono text-[11px] font-bold">
+                  <Badge className="bg-signal font-mono text-[11px] font-bold text-signal-foreground">
                     <HugeiconsIcon icon={Clock01Icon} data-icon="inline-start" />
                     {area.avgEta}
                   </Badge>
                 </div>
-                <CardTitle className="font-heading text-xl font-bold uppercase tracking-tight">
+                <CardTitle className="font-heading text-lg font-bold tracking-tight">
                   {area.name}
                 </CardTitle>
                 <CardDescription className="leading-relaxed">
@@ -85,17 +84,6 @@ export function SussexTownsGrid() {
               </CardHeader>
 
               <CardContent className="flex flex-col gap-3">
-                <div className="flex flex-wrap gap-1.5">
-                  {area.postcodes.map((pc) => (
-                    <Badge key={pc} variant="outline" className="font-mono text-xs">
-                      {pc}
-                    </Badge>
-                  ))}
-                  {area.corridors.map((road) => (
-                    <UkRoadSignBadge key={road} road={road} />
-                  ))}
-                </div>
-
                 <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
                   {area.landmarks.map((lm) => (
                     <span key={lm} className="inline-flex items-center gap-1">
@@ -114,10 +102,14 @@ export function SussexTownsGrid() {
                   variant="ghost"
                   size="sm"
                   className="w-full justify-between text-primary hover:text-primary"
-                  render={<Link href={`/contact?postcode=${area.postcodes[0]}`} />}
+                  render={
+                    <Link
+                      href={`/contact?location=${encodeURIComponent(area.name)}`}
+                    />
+                  }
                   nativeButton={false}
                 >
-                  <span>Book Mobile Fitter in {area.shortName}</span>
+                  <span>Request Fitter in {area.shortName}</span>
                   <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
                 </Button>
               </CardFooter>
