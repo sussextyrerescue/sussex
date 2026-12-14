@@ -42,8 +42,7 @@ export default function ContactPage() {
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Call or WhatsApp {siteConfig.phoneDisplay} anytime day or night, or
-            fill in your tyre details below to send a quick WhatsApp quote
-            message directly.
+            fill in your tyre details below to send us a message directly.
           </p>
         </div>
       </section>

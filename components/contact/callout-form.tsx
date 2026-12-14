@@ -4,9 +4,11 @@ import * as React from "react"
 import { useSearchParams } from "next/navigation"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
+  AlertCircleIcon,
   Call02Icon,
   CheckmarkCircle02Icon,
   Clock01Icon,
+  Mail01Icon,
   WhatsappIcon,
 } from "@hugeicons/core-free-icons"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -34,6 +36,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { tyreServices } from "@/lib/data/services"
@@ -47,7 +50,7 @@ const serviceSelectItems = [
 ]
 
 /**
- * Practical quote builder preparing a ready-to-send WhatsApp message for 07883 095002 (no postcodes).
+ * Contact & quote form that sends enquiries via SMTP (/api/contact) with instant WhatsApp fallback.
  */
 export function CalloutForm() {
   const searchParams = useSearchParams()
@@ -55,6 +58,7 @@ export function CalloutForm() {
   const [urgency, setUrgency] = React.useState<UrgencyMode>("today")
   const [name, setName] = React.useState("")
   const [phone, setPhone] = React.useState("")
+  const [email, setEmail] = React.useState("")
   const [locationText, setLocationText] = React.useState(
     () => searchParams.get("location") ?? ""
   )
@@ -68,20 +72,9 @@ export function CalloutForm() {
   })
   const [notes, setNotes] = React.useState("")
   const [errors, setErrors] = React.useState<Record<string, boolean>>({})
-  const [readyToSend, setReadyToSend] = React.useState(false)
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    const nextErrors: Record<string, boolean> = {}
-    if (!name.trim()) nextErrors.name = true
-    if (!phone.trim()) nextErrors.phone = true
-    if (!locationText.trim()) nextErrors.locationText = true
-
-    setErrors(nextErrors)
-    if (Object.keys(nextErrors).length > 0) return
-
-    setReadyToSend(true)
-  }
+  const [isSubmitting, setIsSubmitting] = React.useState(false)
+  const [submitError, setSubmitError] = React.useState<string | null>(null)
+  const [sentSuccess, setSentSuccess] = React.useState(false)
 
   const whatsappSummaryHref = React.useMemo(() => {
     const selectedService =
@@ -97,6 +90,7 @@ export function CalloutForm() {
       `Hi, I need ${selectedService} (${urgencyLabel}).`,
       `Name: ${name || "Driver"}`,
       `Phone: ${phone || "Not provided"}`,
+      email ? `Email: ${email}` : null,
       `Location: ${locationText || "Sussex"}`,
       vrm ? `Reg: ${vrm.toUpperCase()}` : null,
       tyreSize ? `Tyre Size: ${tyreSize}` : null,
@@ -106,27 +100,95 @@ export function CalloutForm() {
       .join("\n")
 
     return buildWhatsappUrl(summary)
-  }, [name, phone, locationText, serviceId, urgency, vrm, tyreSize, notes])
+  }, [name, phone, email, locationText, serviceId, urgency, vrm, tyreSize, notes])
 
-  if (readyToSend) {
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    setSubmitError(null)
+
+    const nextErrors: Record<string, boolean> = {}
+    if (!name.trim()) nextErrors.name = true
+    if (!phone.trim()) nextErrors.phone = true
+    if (!locationText.trim()) nextErrors.locationText = true
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      nextErrors.email = true
+    }
+
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length > 0) return
+
+    setIsSubmitting(true)
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          locationText,
+          serviceId,
+          urgency,
+          vrm,
+          tyreSize,
+          notes,
+        }),
+      })
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean
+        error?: string
+      }
+
+      if (!response.ok) {
+        setSubmitError(
+          data.error ??
+            "Could not send your message. Please try WhatsApp or call us directly."
+        )
+        return
+      }
+
+      setSentSuccess(true)
+    } catch {
+      setSubmitError(
+        "Network error while sending your message. Please call or message us on WhatsApp."
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  function handleReset() {
+    setSentSuccess(false)
+    setSubmitError(null)
+    setName("")
+    setPhone("")
+    setEmail("")
+    setLocationText("")
+    setVrm("")
+    setTyreSize("")
+    setNotes("")
+    setErrors({})
+  }
+
+  if (sentSuccess) {
     return (
       <Card className="border-primary/30 bg-card shadow-md">
         <CardHeader className="border-b pb-5">
           <div className="flex items-center justify-between gap-2">
             <Badge className="bg-whatsapp font-mono text-xs font-bold text-whatsapp-foreground">
-              Message Ready
+              Message Sent
             </Badge>
             <span className="font-mono text-xs font-semibold text-muted-foreground">
-              WhatsApp: {siteConfig.whatsappDisplay}
+              24/7 Line: {siteConfig.phoneDisplay}
             </span>
           </div>
           <CardTitle className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">
-            Send Your Tyre Details Now
+            Thanks {name}, Your Message Has Been Sent
           </CardTitle>
           <CardDescription>
-            Tap the WhatsApp button below to send your details straight to{" "}
-            <strong className="text-foreground">{siteConfig.phoneDisplay}</strong>{" "}
-            — or call directly for urgent roadside help.
+            We have received your tyre enquiry and will get back to you on{" "}
+            <strong className="text-foreground">{phone}</strong> shortly.
           </CardDescription>
         </CardHeader>
 
@@ -137,11 +199,12 @@ export function CalloutForm() {
               className="text-primary"
             />
             <AlertTitle className="font-heading text-base font-bold">
-              Pre-Filled Job Summary Ready
+              Enquiry Delivered
             </AlertTitle>
             <AlertDescription>
-              Tap below to send this directly in WhatsApp — you can also attach
-              a photo of your tyre sidewall once the chat opens.
+              {email
+                ? `A confirmation has also been sent to ${email}. Need urgent roadside help? Call or WhatsApp ${siteConfig.phoneDisplay}.`
+                : `Need urgent roadside help right now? Call or WhatsApp ${siteConfig.phoneDisplay} directly.`}
             </AlertDescription>
           </Alert>
 
@@ -176,12 +239,21 @@ export function CalloutForm() {
               <p className="font-mono text-foreground">
                 {[vrm ? vrm.toUpperCase() : null, tyreSize || null]
                   .filter(Boolean)
-                  .join(" • ") || "Send photo in WhatsApp"}
+                  .join(" • ") || "Confirmed on call"}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-3">
+            <Button
+              size="lg"
+              className="font-mono font-bold"
+              render={<a href={siteConfig.phoneHref} />}
+              nativeButton={false}
+            >
+              <HugeiconsIcon icon={Call02Icon} data-icon="inline-start" />
+              Call {siteConfig.phoneDisplay}
+            </Button>
             <Button
               size="lg"
               className="bg-whatsapp font-semibold text-whatsapp-foreground hover:bg-whatsapp/90"
@@ -195,23 +267,10 @@ export function CalloutForm() {
               nativeButton={false}
             >
               <HugeiconsIcon icon={WhatsappIcon} data-icon="inline-start" />
-              Open &amp; Send on WhatsApp
+              Also Send on WhatsApp
             </Button>
-            <Button
-              size="lg"
-              className="font-mono font-bold"
-              render={<a href={siteConfig.phoneHref} />}
-              nativeButton={false}
-            >
-              <HugeiconsIcon icon={Call02Icon} data-icon="inline-start" />
-              Call {siteConfig.phoneDisplay}
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => setReadyToSend(false)}
-            >
-              Edit Details
+            <Button size="lg" variant="outline" onClick={handleReset}>
+              Send Another Message
             </Button>
           </div>
         </CardContent>
@@ -224,7 +283,7 @@ export function CalloutForm() {
       <CardHeader className="border-b pb-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Badge variant="secondary" className="font-mono text-xs uppercase">
-            Instant WhatsApp Quote Builder
+            Send Us a Message
           </Badge>
           <span className="inline-flex items-center gap-1.5 font-mono text-xs text-primary">
             <HugeiconsIcon icon={Clock01Icon} className="size-3.5" />
@@ -232,16 +291,44 @@ export function CalloutForm() {
           </span>
         </div>
         <CardTitle className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">
-          Send Your Tyre &amp; Location Details
+          Request a Mobile Tyre Quote
         </CardTitle>
         <CardDescription>
-          Fill in a few quick details to prepare a ready-to-send WhatsApp
-          message directly to {siteConfig.whatsappDisplay}.
+          Send your tyre details and location directly to our inbox, or reach us
+          instantly on WhatsApp.
         </CardDescription>
       </CardHeader>
 
       <CardContent className="pt-5">
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+          {submitError && (
+            <Alert variant="destructive">
+              <HugeiconsIcon icon={AlertCircleIcon} />
+              <AlertTitle>Unable to Send Email</AlertTitle>
+              <AlertDescription className="flex flex-col gap-2">
+                <span>{submitError}</span>
+                <div>
+                  <Button
+                    type="button"
+                    size="sm"
+                    className="bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90"
+                    render={
+                      <a
+                        href={whatsappSummaryHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      />
+                    }
+                    nativeButton={false}
+                  >
+                    <HugeiconsIcon icon={WhatsappIcon} data-icon="inline-start" />
+                    Send Details via WhatsApp Instead
+                  </Button>
+                </div>
+              </AlertDescription>
+            </Alert>
+          )}
+
           <FieldGroup>
             <Field>
               <FieldLabel>How Soon Do You Need Help?</FieldLabel>
@@ -312,6 +399,29 @@ export function CalloutForm() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
+              <Field data-invalid={errors.email ? "true" : undefined}>
+                <FieldLabel htmlFor="contact-email">
+                  Your Email (Optional)
+                </FieldLabel>
+                <Input
+                  id="contact-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value)
+                    if (errors.email) setErrors((p) => ({ ...p, email: false }))
+                  }}
+                  aria-invalid={errors.email || undefined}
+                  placeholder="For reply & confirmation"
+                  className="h-10"
+                />
+                {errors.email && (
+                  <FieldDescription className="text-destructive">
+                    Please enter a valid email address.
+                  </FieldDescription>
+                )}
+              </Field>
+
               <Field data-invalid={errors.locationText ? "true" : undefined}>
                 <FieldLabel htmlFor="contact-location">
                   Town or Street Location *
@@ -334,7 +444,9 @@ export function CalloutForm() {
                   </FieldDescription>
                 )}
               </Field>
+            </div>
 
+            <div className="grid gap-4 sm:grid-cols-3">
               <Field>
                 <FieldLabel htmlFor="contact-service">Service Needed</FieldLabel>
                 <Select
@@ -359,9 +471,7 @@ export function CalloutForm() {
                   </SelectContent>
                 </Select>
               </Field>
-            </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
               <Field>
                 <FieldLabel htmlFor="contact-vrm">
                   Vehicle Reg (Optional)
@@ -383,7 +493,7 @@ export function CalloutForm() {
                   id="contact-size"
                   value={tyreSize}
                   onChange={(e) => setTyreSize(e.target.value)}
-                  placeholder="e.g. 225/45 R17 94W"
+                  placeholder="e.g. 225/45 R17"
                   className="h-10 font-mono"
                 />
               </Field>
@@ -398,7 +508,7 @@ export function CalloutForm() {
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="e.g. Front-left puncture on driveway in Worthing, or parked on A27."
+                placeholder="e.g. Front-left puncture on driveway in Worthing, or parked on roadside."
               />
               <FieldDescription>
                 For urgent breakdowns, calling{" "}
@@ -413,14 +523,44 @@ export function CalloutForm() {
             </Field>
           </FieldGroup>
 
-          <Button
-            type="submit"
-            size="lg"
-            className="h-11 w-full bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp/90 sm:w-auto"
-          >
-            <HugeiconsIcon icon={WhatsappIcon} data-icon="inline-start" />
-            Prepare WhatsApp Quote Message
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              type="submit"
+              size="lg"
+              disabled={isSubmitting}
+              className="h-11 w-full sm:w-auto"
+            >
+              {isSubmitting ? (
+                <>
+                  <Spinner data-icon="inline-start" />
+                  Sending Message...
+                </>
+              ) : (
+                <>
+                  <HugeiconsIcon icon={Mail01Icon} data-icon="inline-start" />
+                  Send Message
+                </>
+              )}
+            </Button>
+
+            <Button
+              type="button"
+              size="lg"
+              variant="outline"
+              className="h-11 w-full border-whatsapp/35 text-whatsapp hover:bg-whatsapp/10 hover:text-whatsapp sm:w-auto"
+              render={
+                <a
+                  href={whatsappSummaryHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              }
+              nativeButton={false}
+            >
+              <HugeiconsIcon icon={WhatsappIcon} data-icon="inline-start" />
+              Send via WhatsApp
+            </Button>
+          </div>
         </form>
       </CardContent>
     </Card>
