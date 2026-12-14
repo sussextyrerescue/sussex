@@ -22,7 +22,7 @@ const footerServices = [
 ]
 
 const sussexHubs = [
-  "Worthing & Goring-by-Sea",
+  "Worthing, West Sussex",
   "Brighton & Hove",
   "Littlehampton & Bognor Regis",
   "Chichester & Arundel",

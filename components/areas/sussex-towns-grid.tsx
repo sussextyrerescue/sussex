@@ -6,13 +6,11 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import {
   ArrowRight01Icon,
   Clock01Icon,
-  Location01Icon,
 } from "@hugeicons/core-free-icons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
-  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
@@ -82,20 +80,6 @@ export function SussexTownsGrid() {
                   {area.summary}
                 </CardDescription>
               </CardHeader>
-
-              <CardContent className="flex flex-col gap-3">
-                <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                  {area.landmarks.map((lm) => (
-                    <span key={lm} className="inline-flex items-center gap-1">
-                      <HugeiconsIcon
-                        icon={Location01Icon}
-                        className="size-3 text-primary"
-                      />
-                      {lm}
-                    </span>
-                  ))}
-                </div>
-              </CardContent>
 
               <CardFooter className="border-t pt-4">
                 <Button

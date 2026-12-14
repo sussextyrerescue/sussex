@@ -33,9 +33,9 @@ export function BaseLocationMap() {
               Based in Worthing, West Sussex
             </CardTitle>
             <CardDescription className="leading-relaxed">
-              Operating 24/7 from Worthing right beside the A259 and A27 —
-              giving fast access across Worthing, Littlehampton, Brighton,
-              Chichester, Horsham, and surrounding Sussex towns.
+              Operating 24/7 from Worthing, West Sussex — giving fast access
+              across Worthing, Littlehampton, Brighton, Chichester, Horsham,
+              and surrounding Sussex towns.
             </CardDescription>
           </CardHeader>
 

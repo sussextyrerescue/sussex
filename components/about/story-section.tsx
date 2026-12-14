@@ -42,10 +42,10 @@ export function StorySection() {
 
           <p className="text-base leading-relaxed text-muted-foreground">
             {siteConfig.name} is an independent local mobile tyre service
-            based in Worthing, helping drivers across Lancing, Brighton,
-            Littlehampton, Horsham, and wider Sussex. Instead of wasting hours
-            at a busy tyre depot, you deal directly with one dedicated fitter
-            who comes straight to your home, workplace, or roadside 24/7.
+            based in Worthing, helping drivers across Brighton, Littlehampton,
+            Horsham, Crawley, Eastbourne, and wider Sussex. Instead of wasting
+            hours at a busy tyre depot, you deal directly with one dedicated
+            fitter who comes straight to your home, workplace, or roadside 24/7.
           </p>
 
           <ul className="flex flex-col gap-2.5">

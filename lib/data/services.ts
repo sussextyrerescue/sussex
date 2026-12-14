@@ -45,7 +45,7 @@ export const tyreServices: TyreServiceItem[] = [
     badge: "Day & Night",
     popular: true,
     shortDescription:
-      "Flat tyre or sudden blowout on the roadside, A27, A259, or A23? Direct 24/7 roadside rescue.",
+      "Flat tyre or sudden blowout on the roadside anywhere in Sussex? Direct 24/7 roadside rescue.",
     fullDescription:
       "When a kerb pinch or pothole leaves you stuck without a spare wheel, call or WhatsApp 07883 095002 directly. You speak straight to the fitter coming out to you — day, night, or weekend.",
     responseWindow: "Open 24/7",

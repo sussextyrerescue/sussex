@@ -435,7 +435,7 @@ export function CalloutForm() {
                       setErrors((p) => ({ ...p, locationText: false }))
                   }}
                   aria-invalid={errors.locationText || undefined}
-                  placeholder="e.g. Worthing, Brighton or A27 Lancing"
+                  placeholder="e.g. Worthing, Brighton or Crawley"
                   className="h-10"
                 />
                 {errors.locationText && (

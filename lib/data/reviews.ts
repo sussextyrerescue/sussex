@@ -39,7 +39,7 @@ export const customerReviews: CustomerReview[] = [
     id: "rev-3",
     name: "Daniel K.",
     initials: "DK",
-    location: "A27 Shoreham / Lancing",
+    location: "Worthing, West Sussex",
     vehicle: "Ford Transit",
     serviceTag: "24/7 Roadside Rescue",
     rating: 5,

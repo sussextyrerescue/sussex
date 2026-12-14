@@ -4,8 +4,8 @@ import * as React from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
   Call02Icon,
+  CheckmarkCircle02Icon,
   Clock01Icon,
-  Location01Icon,
   WhatsappIcon,
 } from "@hugeicons/core-free-icons"
 import { Badge } from "@/components/ui/badge"
@@ -78,23 +78,25 @@ export function SussexCoverageShowcase() {
               </CardDescription>
             </CardHeader>
 
-            <CardContent className="flex flex-col gap-4 pt-4">
-              <div className="flex flex-col gap-1.5">
-                <span className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  Local Areas Covered
-                </span>
-                <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-foreground/85">
-                  {activeArea.landmarks.map((lm) => (
-                    <span key={lm} className="inline-flex items-center gap-1">
-                      <HugeiconsIcon
-                        icon={Location01Icon}
-                        className="size-3.5 text-primary"
-                      />
-                      {lm}
-                    </span>
-                  ))}
-                </div>
-              </div>
+            <CardContent className="flex flex-col gap-3 pt-4">
+              <span className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                Where We Fit
+              </span>
+              <ul className="flex flex-col gap-2 text-xs text-foreground/85">
+                {[
+                  "Home driveways & residential streets",
+                  "Workplace & commercial car parks",
+                  "24/7 roadside emergency breakdowns",
+                ].map((spot) => (
+                  <li key={spot} className="inline-flex items-center gap-2">
+                    <HugeiconsIcon
+                      icon={CheckmarkCircle02Icon}
+                      className="size-3.5 shrink-0 text-primary"
+                    />
+                    <span>{spot}</span>
+                  </li>
+                ))}
+              </ul>
             </CardContent>
 
             <CardFooter className="grid grid-cols-2 gap-2.5 border-t pt-4">

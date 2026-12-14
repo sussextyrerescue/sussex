@@ -32,7 +32,7 @@ export const tyreBrandTiers: TyreBrandTier[] = [
     label: "Mid-Range Value",
     tagline: "OEM-tested compound performance without flagship pricing",
     warrantyNote: "EU label certified + 12-month fitting guarantee",
-    bestFor: "Family hatchbacks, SUVs, daily A27/A23 commuters",
+    bestFor: "Family hatchbacks, SUVs & everyday Sussex commuters",
     brands: [
       { name: "Hankook", highlight: "Ventus Prime & iON EV", wetGrip: "A/B-Rated" },
       { name: "Falken", highlight: "Azenis & Ziex", wetGrip: "A/B-Rated" },

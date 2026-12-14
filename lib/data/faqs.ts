@@ -9,7 +9,7 @@ export const tyreFaqs: FaqItem[] = [
     id: "faq-1",
     question: "Where are you based and what areas do you cover?",
     answer:
-      "We are based in Worthing, West Sussex and cover surrounding towns across East & West Sussex — including Goring-by-Sea, Lancing, Shoreham, Littlehampton, Bognor Regis, Brighton & Hove, Chichester, Horsham, Haywards Heath, Crawley, Lewes, and Eastbourne.",
+      "We are based in Worthing, West Sussex and cover surrounding towns across East & West Sussex — including Worthing, Littlehampton, Bognor Regis, Brighton & Hove, Chichester, Horsham, Haywards Heath, Crawley, Lewes, and Eastbourne.",
   },
   {
     id: "faq-2",

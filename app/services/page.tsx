@@ -37,8 +37,8 @@ export default function ServicesPage() {
             Professional Mobile Tyre Services Delivered Across Sussex
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Whether you need an urgent A27 roadside replacement, a BSAU159
-            puncture repair on your driveway, or locking wheel nut removal, our
+            Whether you need an urgent roadside replacement, a BSAU159 puncture
+            repair on your driveway, or locking wheel nut removal, our
             self-contained vans bring the full tyre depot to you.
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
