@@ -76,10 +76,10 @@ export function HeroSection() {
               ))}
             </span>
             <span className="font-mono text-xs font-bold text-foreground">
-              4.9 / 5 Customer Reviews
+              4.9 / 5 Reviews
             </span>
             <span className="text-xs font-medium text-primary group-hover:underline">
-              Read driver feedback →
+              See reviews →
             </span>
           </Link>
 

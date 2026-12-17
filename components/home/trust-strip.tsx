@@ -19,8 +19,8 @@ const trustItems = [
   {
     icon: StarIcon,
     value: "4.9 / 5 ★",
-    label: "Customer Reviews",
-    detail: "Read verified local driver feedback ↓",
+    label: "Reviews",
+    detail: "See what customers say ↓",
     href: "#reviews",
   },
   {

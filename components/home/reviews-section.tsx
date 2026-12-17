@@ -82,10 +82,10 @@ export function ReviewsSection() {
             <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div className="flex max-w-2xl flex-col gap-2">
                 <span className="font-mono text-xs font-semibold tracking-widest text-primary uppercase">
-                  Local Customer Feedback
+                  Customer Reviews
                 </span>
                 <h2 className="font-heading text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
-                  Trusted by Drivers Across Worthing &amp; Sussex
+                  What Our Customers Say Across Sussex
                 </h2>
               </div>
 
@@ -101,7 +101,7 @@ export function ReviewsSection() {
                     ))}
                   </div>
                   <span className="font-mono text-xs font-semibold text-foreground">
-                    4.9 / 5 • Verified Customer Reviews
+                    4.9 / 5 Reviews
                   </span>
                 </div>
 
@@ -158,7 +158,7 @@ export function ReviewsSection() {
                           {review.name}
                         </span>
                         <span className="truncate text-xs text-muted-foreground">
-                          {review.location} • {review.vehicle}
+                          {review.location} • {review.timeAgo}
                         </span>
                       </div>
                     </CardFooter>
