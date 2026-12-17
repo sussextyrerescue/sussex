@@ -34,8 +34,8 @@ export function CoverageSection() {
 
   const coverageCards = [
     {
-      src: "/images/roadside-rescue.jpg",
-      alt: "Mobile tyre fitter working roadside in Sussex",
+      src: "/images/mobile-tyre-van-hero.jpg",
+      alt: "Sussex Rapid Tyre Rescue mobile van attending a roadside and driveway callout",
       title: `${activeArea.shortName} Coverage`,
       subtitle: `${activeArea.avgEta} average arrival`,
     },

@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Wrench01Icon } from "@hugeicons/core-free-icons"
 import { Badge } from "@/components/ui/badge"
@@ -8,7 +9,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { ServiceVanSvg } from "@/components/vectors/service-van-svg"
 
 const vanGear = [
   {
@@ -38,7 +38,7 @@ const vanGear = [
 ]
 
 /**
- * Inside-the-van mobile workshop capabilities showcase.
+ * Inside-the-van mobile workshop capabilities showcase with real mobile van photography.
  */
 export function VanEquipmentSection() {
   return (
@@ -58,18 +58,26 @@ export function VanEquipmentSection() {
         </div>
 
         <div className="grid items-center gap-8 lg:grid-cols-12">
-          <Card className="border-border/80 bg-card p-5 lg:col-span-6">
+          <Card className="overflow-hidden border-border/80 bg-card p-5 lg:col-span-6">
             <CardContent className="flex flex-col gap-3 p-0">
               <div className="flex items-center justify-between gap-2">
-                <Badge className="bg-signal text-signal-foreground font-mono text-xs font-bold">
+                <Badge className="bg-signal font-mono text-xs font-bold text-signal-foreground">
                   <HugeiconsIcon icon={Wrench01Icon} data-icon="inline-start" />
                   Self-Powered Unit
                 </Badge>
                 <span className="font-mono text-xs text-muted-foreground">
-                  24/7 LED Floodlit Bay
+                  30–45 Min Dispatch
                 </span>
               </div>
-              <ServiceVanSvg />
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted">
+                <Image
+                  src="/images/mobile-tyre-van-workshop.jpg"
+                  alt="Mobile tyre workshop van stocked with tyres, wheel balancer, and impact tools"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
             </CardContent>
           </Card>
 

@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
@@ -8,7 +9,6 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { ServiceVanSvg } from "@/components/vectors/service-van-svg"
 import { siteConfig } from "@/lib/site-config"
 
 const fittingSteps = [
@@ -26,7 +26,7 @@ const fittingSteps = [
   },
   {
     step: "03",
-    title: "Van Comes Straight to You",
+    title: "Van Arrives in 30–45 Mins",
     description:
       "Dispatched directly from Worthing to your home driveway, workplace car park, or roadside location.",
   },
@@ -39,7 +39,7 @@ const fittingSteps = [
 ]
 
 /**
- * 4-step local mobile fitting workflow paired with the workshop van vector.
+ * 4-step local mobile fitting workflow paired with real mobile workshop van photography.
  */
 export function ProcessSection() {
   return (
@@ -55,7 +55,7 @@ export function ProcessSection() {
             </h2>
           </div>
 
-          <Card className="border-border/80 bg-card p-5 shadow-sm">
+          <Card className="overflow-hidden border-border/80 bg-card p-5 shadow-sm">
             <CardContent className="flex flex-col gap-4 p-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Badge variant="secondary" className="font-mono text-xs">
@@ -67,19 +67,27 @@ export function ProcessSection() {
                   Torque Calibrated
                 </Badge>
               </div>
-              <ServiceVanSvg />
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted">
+                <Image
+                  src="/images/mobile-tyre-van-workshop.jpg"
+                  alt="Mobile tyre fitting workshop van with tyre racks and wheel balancing equipment"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
               <div className="grid grid-cols-3 gap-3 border-t pt-4 text-center">
                 <div>
                   <p className="font-heading text-xl font-bold text-foreground">
-                    24/7
+                    30–45 Min
                   </p>
-                  <p className="text-xs text-muted-foreground">Open Hours</p>
+                  <p className="text-xs text-muted-foreground">Avg. Arrival</p>
                 </div>
                 <div>
                   <p className="font-heading text-xl font-bold text-primary">
-                    Direct
+                    Open 24/7
                   </p>
-                  <p className="text-xs text-muted-foreground">Local Fitter</p>
+                  <p className="text-xs text-muted-foreground">Day &amp; Night</p>
                 </div>
                 <div>
                   <p className="font-heading text-xl font-bold text-foreground">

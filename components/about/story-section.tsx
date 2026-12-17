@@ -91,8 +91,8 @@ export function StorySection() {
             <CardContent className="flex flex-col gap-4 p-0">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted">
                 <Image
-                  src="/images/wheel-balancing.jpg"
-                  alt="Precision wheel balancing and alloy fitting equipment"
+                  src="/images/mobile-tyre-van-hero.jpg"
+                  alt="Sussex Rapid Tyre Rescue mobile workshop van fitting a tyre"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -101,9 +101,9 @@ export function StorySection() {
               <div className="grid grid-cols-3 gap-3 border-t pt-4 text-center">
                 <div>
                   <p className="font-heading text-2xl font-extrabold text-primary">
-                    24/7
+                    30–45 Min
                   </p>
-                  <p className="text-xs text-muted-foreground">Open Hours</p>
+                  <p className="text-xs text-muted-foreground">Avg. Arrival</p>
                 </div>
                 <div>
                   <p className="font-heading text-2xl font-extrabold text-foreground">

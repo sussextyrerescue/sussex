@@ -66,7 +66,7 @@ export function SiteHeader() {
               {siteConfig.hours.standard}
             </span>
             <Badge className="bg-signal text-signal-foreground font-mono text-[10px] font-bold uppercase tracking-wider">
-              Direct Local Fitter
+              30–45 Min Rapid Arrival
             </Badge>
           </div>
         </div>

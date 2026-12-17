@@ -61,7 +61,7 @@ export function ReviewsSection() {
   }, [api, isPaused])
 
   return (
-    <section className="bg-background py-16 sm:py-20">
+    <section id="reviews" className="scroll-mt-24 bg-background py-16 sm:py-20">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
         <div
           onMouseEnter={() => setIsPaused(true)}
@@ -101,7 +101,7 @@ export function ReviewsSection() {
                     ))}
                   </div>
                   <span className="font-mono text-xs font-semibold text-foreground">
-                    1-on-1 Local Service
+                    4.9 / 5 • Verified Customer Reviews
                   </span>
                 </div>
 

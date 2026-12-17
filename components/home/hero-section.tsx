@@ -7,6 +7,7 @@ import {
   CheckmarkCircle02Icon,
   Clock01Icon,
   Location01Icon,
+  StarIcon,
   WhatsappIcon,
 } from "@hugeicons/core-free-icons"
 import { Badge } from "@/components/ui/badge"
@@ -16,14 +17,14 @@ import { TyreTreadPattern } from "@/components/vectors/tyre-tread-pattern"
 import { siteConfig } from "@/lib/site-config"
 
 const heroHighlights = [
+  "30–45 min rapid arrival across Sussex",
   "Speak straight to the local fitter — no call centre",
   "New tyres, puncture repairs & locking nut removal",
   "Wheel balancing & new rubber valve included",
-  "Home driveway, workplace or roadside rescue",
 ]
 
 /**
- * Bright editorial hero section showcasing real-life tyre technician photography and direct 24/7 contact.
+ * Editorial hero featuring our Sussex Rapid Tyre Rescue mobile van, arrival ETA in minutes, and customer reviews highlight.
  */
 export function HeroSection() {
   return (
@@ -31,11 +32,11 @@ export function HeroSection() {
       <TyreTreadPattern opacity={0.045} />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
-        {/* Left: Personal Local Tyre Specialist Pitch */}
+        {/* Left: Pitch, Customer Reviews Pill & Direct 24/7 Actions */}
         <div className="flex flex-col gap-6 lg:col-span-6">
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge className="bg-signal px-3 py-1 font-mono text-xs font-bold tracking-wider text-signal-foreground uppercase">
-              Open 24/7 • Mobile Tyre Rescue
+              Open 24/7 • 30–45 Min Arrival
             </Badge>
             <Badge
               variant="outline"
@@ -54,10 +55,33 @@ export function HeroSection() {
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Flat tyre at home, work, or stuck on the roadside? Based in
-              Worthing, West Sussex, I bring new tyres, puncture repairs, and
-              wheel balancing directly to you — day or night.
+              Worthing, West Sussex, our fully equipped mobile tyre van arrives
+              within 30–45 mins for new tyres, puncture repairs, and wheel
+              balancing — day or night.
             </p>
           </div>
+
+          {/* Visible Customer Reviews Rating Pill in Hero */}
+          <Link
+            href="#reviews"
+            className="group inline-flex w-fit flex-wrap items-center gap-2.5 rounded-2xl border bg-card px-3.5 py-2 shadow-2xs transition-colors hover:border-primary/40 hover:bg-accent/50"
+          >
+            <span className="flex items-center gap-0.5">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <HugeiconsIcon
+                  key={i}
+                  icon={StarIcon}
+                  className="size-4 fill-signal text-signal"
+                />
+              ))}
+            </span>
+            <span className="font-mono text-xs font-bold text-foreground">
+              4.9 / 5 Customer Reviews
+            </span>
+            <span className="text-xs font-medium text-primary group-hover:underline">
+              Read driver feedback →
+            </span>
+          </Link>
 
           <ul className="grid gap-2.5 sm:grid-cols-2">
             {heroHighlights.map((item) => (
@@ -114,58 +138,58 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right: Real-Life 3-Photo Tyre Technician Collage */}
+        {/* Right: Sussex Rapid Tyre Rescue Mobile Van Hero Showcase */}
         <div className="lg:col-span-6">
           <Card className="overflow-hidden border-border/80 bg-card/95 p-0 shadow-lg">
             <CardContent className="flex flex-col gap-2.5 p-3 sm:p-4">
-              {/* Primary Featured Tyre Mounting Photo */}
+              {/* Primary Mobile Workshop Van Photo */}
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted">
                 <Image
-                  src="/images/tyre-mounting.jpg"
-                  alt="Tyre technician mounting a new car tyre onto an alloy wheel"
+                  src="/images/mobile-tyre-van-hero.jpg"
+                  alt="Sussex Rapid Tyre Rescue mobile tyre workshop van fitting a tyre on a driveway"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
                 <div className="absolute inset-x-4 bottom-3.5 flex flex-wrap items-center justify-between gap-2 text-white">
                   <span className="font-heading text-sm font-semibold tracking-tight sm:text-base">
-                    On-Site Fitting, Balancing &amp; Puncture Repair
+                    Fully Equipped Mobile Tyre Van at Your Door
                   </span>
                   <Badge className="bg-signal font-mono text-[10px] font-bold text-signal-foreground uppercase">
-                    Worthing • Sussex
+                    30–45 Min ETA
                   </Badge>
                 </div>
               </div>
 
-              {/* Supporting Hands-On Wheel Photos */}
+              {/* Supporting Tyre Fitting & Roadside Photos */}
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                   <Image
-                    src="/images/impact-wrench-wheel.jpg"
-                    alt="Technician tightening alloy wheel bolts with impact wrench"
+                    src="/images/tyre-mounting.jpg"
+                    alt="Technician mounting a new car tyre onto an alloy rim"
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <span className="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">
-                    Alloy &amp; Bolt Care
+                    On-Board Balancing
                   </span>
                 </div>
 
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                   <Image
-                    src="/images/roadside-rescue.jpg"
-                    alt="Mobile tyre fitter replacing a wheel at the roadside"
+                    src="/images/puncture-repair.jpg"
+                    alt="Safe BSAU159 tyre puncture repair and tread check"
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <span className="absolute bottom-2.5 left-3 font-mono text-[11px] font-semibold text-white">
-                    24/7 Roadside Help
+                    24/7 Roadside Rescue
                   </span>
                 </div>
               </div>
@@ -177,7 +201,7 @@ export function HeroSection() {
                   icon={Clock01Icon}
                   className="size-3.5 text-primary"
                 />
-                {siteConfig.hours.standard}
+                {siteConfig.hours.standard} • Avg. 30–45 Min
               </span>
               <a
                 href={siteConfig.whatsappHref}
